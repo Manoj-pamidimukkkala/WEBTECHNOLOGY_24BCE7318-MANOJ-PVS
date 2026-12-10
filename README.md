@@ -1,5 +1,4 @@
 # WEBTECHNOLOGY_24BCE7318-MANOJ-PVS
-# WEBTECHNOLOGY_24BCE7318-MANOJ-PVS
 
 Repository for **Web Technology** laboratory exercises, assignments, and full-stack web development projects.
 
