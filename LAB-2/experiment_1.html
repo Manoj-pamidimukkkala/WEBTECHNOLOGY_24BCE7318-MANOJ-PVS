@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Login</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    :root {
+      --teal: #24c6c7;
+      --purple: #d522e8;
+      --ink: #273343;
+      --muted: #798392;
+      --line: #e1e7ed;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 24px;
+      display: grid;
+      place-items: center;
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at 8% 16%, #fff 0 7%, transparent 8%),
+        linear-gradient(135deg, #f4c2b3, #ffe8df 52%, #f3d1c8);
+    }
+
+    .card {
+      width: min(100%, 390px);
+      padding: 30px;
+      border: 2px solid transparent;
+      border-radius: 18px;
+      background:
+        linear-gradient(#fff, #fff) padding-box,
+        linear-gradient(140deg, var(--purple), var(--teal)) border-box;
+      box-shadow: 0 18px 55px #573b3b26;
+      animation: enter 0.5s ease both;
+    }
+
+    @keyframes enter {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .brand {
+      margin: 0 0 8px;
+      color: #526c91;
+      text-align: center;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      text-align: center;
+      font-size: 28px;
+    }
+
+    .subtitle {
+      margin: 0 0 26px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .field { margin-bottom: 17px; }
+
+    label {
+      display: block;
+      margin-bottom: 7px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .input-wrap { position: relative; }
+
+    input[type="email"],
+    input[type="password"],
+    input[type="text"] {
+      width: 100%;
+      height: 46px;
+      padding: 0 13px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      outline: none;
+      color: var(--ink);
+      background: #fff;
+      font: inherit;
+      font-size: 14px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .password-input { padding-right: 68px !important; }
+
+    input:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 4px #24c6c71c;
+    }
+
+    input.invalid { border-color: #d95161; }
+
+    .toggle {
+      position: absolute;
+      top: 50%;
+      right: 10px;
+      transform: translateY(-50%);
+      border: 0;
+      padding: 6px;
+      color: #526c91;
+      background: transparent;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .error {
+      display: block;
+      min-height: 15px;
+      margin-top: 4px;
+      color: #c1394e;
+      font-size: 11px;
+    }
+
+    .options {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin: 2px 0 20px;
+      font-size: 12px;
+    }
+
+    .remember {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: #596575;
+      cursor: pointer;
+    }
+
+    .remember input {
+      accent-color: #25bfc1;
+      cursor: pointer;
+    }
+
+    a {
+      color: #526c91;
+      text-decoration: none;
+    }
+
+    a:hover { text-decoration: underline; }
+
+    .submit {
+      width: 100%;
+      height: 46px;
+      border: 0;
+      border-radius: 999px;
+      color: #fff;
+      background: linear-gradient(100deg, var(--teal), var(--purple));
+      font: inherit;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s, filter 0.2s;
+    }
+
+    .submit:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+
+    .submit:active { transform: scale(0.98); }
+
+    .submit:disabled {
+      cursor: wait;
+      opacity: 0.75;
+    }
+
+    .message {
+      display: none;
+      margin: 15px 0 0;
+      padding: 11px;
+      border-radius: 8px;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    .message.show { display: block; }
+    .message.success { color: #176e54; background: #e7f8ef; }
+    .message.info { color: #465a85; background: #edf2ff; }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 22px 0;
+      color: #9aa2ad;
+      font-size: 11px;
+    }
+
+    .divider::before,
+    .divider::after {
+      height: 1px;
+      flex: 1;
+      content: "";
+      background: var(--line);
+    }
+
+    .socials {
+      display: flex;
+      gap: 10px;
+    }
+
+    .social {
+      flex: 1;
+      padding: 10px 6px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: #47566b;
+      background: #fff;
+      font: inherit;
+      font-size: 12px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .social:hover {
+      transform: translateY(-2px);
+      background: #f6f9fc;
+    }
+
+    .signup {
+      margin: 20px 0 0;
+      color: var(--muted);
+      text-align: center;
+      font-size: 13px;
+    }
+
+    .signup a { font-weight: bold; }
+
+    .strength {
+      height: 4px;
+      margin-top: 7px;
+      overflow: hidden;
+      border-radius: 5px;
+      background: #edf0f3;
+    }
+
+    .strength span {
+      display: block;
+      width: 0;
+      height: 100%;
+      background: #ef9d4c;
+      transition: width 0.25s, background 0.25s;
+    }
+
+    @media (max-width: 430px) {
+      .card { padding: 24px 19px; }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="card">
+    <p class="brand">Basic HTML</p>
+    <h1>Welcome back</h1>
+    <p class="subtitle">Log in to continue to your account</p>
+
+    <form id="loginForm" novalidate>
+      <div class="field">
+        <label for="email">Email address</label>
+        <input id="email" name="email" type="email"
+               placeholder="name@example.com" autocomplete="email" required>
+        <span class="error" id="emailError"></span>
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="input-wrap">
+          <input class="password-input" id="password" name="password"
+                 type="password" placeholder="Enter your password"
+                 autocomplete="current-password" required>
+          <button class="toggle" id="togglePassword" type="button">Show</button>
+        </div>
+        <div class="strength" aria-label="Password strength">
+          <span id="strengthBar"></span>
+        </div>
+        <span class="error" id="passwordError"></span>
+      </div>
+
+      <div class="options">
+        <label class="remember">
+          <input type="checkbox" id="remember">
+          Remember me
+        </label>
+        <a href="#" id="forgotLink">Forgot password?</a>
+      </div>
+
+      <button class="submit" id="submitButton" type="submit">Log in</button>
+      <p class="message" id="message" role="status"></p>
+    </form>
+
+    <div class="divider">OR CONTINUE WITH</div>
+
+    <div class="socials">
+      <button class="social" type="button" data-provider="Google">Google</button>
+      <button class="social" type="button" data-provider="Facebook">Facebook</button>
+      <button class="social" type="button" data-provider="Apple">Apple</button>
+    </div>
+
+    <p class="signup">New here? <a href="signup.html">Create an account</a></p>
+  </main>
+
+  <script>
+    const form = document.querySelector("#loginForm");
+    const email = document.querySelector("#email");
+    const password = document.querySelector("#password");
+    const message = document.querySelector("#message");
+    const submitButton = document.querySelector("#submitButton");
+    const strengthBar = document.querySelector("#strengthBar");
+
+    function showError(input, text) {
+      input.classList.toggle("invalid", Boolean(text));
+      document.querySelector("#" + input.id + "Error").textContent = text;
+    }
+
+    function checkEmail() {
+      const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+      showError(email, email.value && !valid ? "Enter a valid email address." : "");
+      return valid;
+    }
+
+    function checkPassword() {
+      const valid = password.value.length >= 8;
+      showError(password, password.value && !valid
+        ? "Password must be at least 8 characters." : "");
+      return valid;
+    }
+
+    email.addEventListener("input", checkEmail);
+    password.addEventListener("input", () => {
+      checkPassword();
+
+      const value = password.value;
+      let score = 0;
+      if (value.length >= 8) score++;
+      if (/[A-Z]/.test(value)) score++;
+      if (/[0-9]/.test(value)) score++;
+      if (/[^A-Za-z0-9]/.test(value)) score++;
+
+      strengthBar.style.width = (score * 25) + "%";
+      strengthBar.style.background =
+        score < 2 ? "#e65b64" : score < 3 ? "#efa03e" : "#31ae79";
+    });
+
+    document.querySelector("#togglePassword").addEventListener("click", event => {
+      const visible = password.type === "text";
+      password.type = visible ? "password" : "text";
+      event.currentTarget.textContent = visible ? "Show" : "Hide";
+    });
+
+    document.querySelector("#forgotLink").addEventListener("click", event => {
+      event.preventDefault();
+      message.textContent = email.value
+        ? "Password reset is not connected in this demo."
+        : "Enter your email address first, then try the reset link.";
+      message.className = "message show info";
+    });
+
+    document.querySelectorAll(".social").forEach(button => {
+      button.addEventListener("click", () => {
+        message.textContent = button.dataset.provider +
+          " sign-in is not connected in this demo.";
+        message.className = "message show info";
+      });
+    });
+
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      message.className = "message";
+
+      const emailValid = checkEmail();
+      const passwordValid = checkPassword();
+
+      if (!emailValid || !passwordValid) {
+        message.textContent = "Please fix the highlighted fields.";
+        message.className = "message show info";
+        return;
+      }
+
+      submitButton.disabled = true;
+      submitButton.textContent = "Checking…";
+
+      setTimeout(() => {
+        submitButton.disabled = false;
+        submitButton.textContent = "Log in";
+        message.textContent = "Form submitted successfully — demo only.";
+        message.className = "message show success";
+      }, 700);
+    });
+  </script>
+</body>
+</html>

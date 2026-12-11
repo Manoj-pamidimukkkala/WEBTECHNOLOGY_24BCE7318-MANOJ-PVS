@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create your account</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    :root {
+      color-scheme: light;
+      --page: #f3f6fb;
+      --card: #fff;
+      --text: #182230;
+      --muted: #687588;
+      --line: #dce3ed;
+      --field: #fff;
+      --accent: #635bff;
+      --accent-2: #20b8a6;
+      --focus: rgb(99 91 255 / 18%);
+      --error: #c83d55;
+      --success: #14785b;
+      --shadow: 0 24px 70px rgb(35 47 70 / 12%);
+    }
+
+    body.dark {
+      color-scheme: dark;
+      --page: #111522;
+      --card: #1a2030;
+      --text: #eff3fa;
+      --muted: #a3aec0;
+      --line: #343d50;
+      --field: #171d2b;
+      --accent: #9b94ff;
+      --accent-2: #4dd4bf;
+      --focus: rgb(155 148 255 / 20%);
+      --error: #ff8090;
+      --success: #6cdbb4;
+      --shadow: 0 24px 70px rgb(0 0 0 / 28%);
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 36px 18px;
+      display: grid;
+      place-items: center;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 12% 5%, rgb(99 91 255 / 13%), transparent 32rem),
+        radial-gradient(ellipse at 95% 90%, rgb(32 184 166 / 12%), transparent 28rem),
+        var(--page);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+      transition: background .25s, color .25s;
+    }
+
+    .card {
+      width: min(100%, 760px);
+      padding: clamp(22px, 5vw, 44px);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+      animation: enter .45s ease both;
+    }
+
+    @keyframes enter {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 750;
+      letter-spacing: .02em;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border-radius: 11px;
+      color: white;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    }
+
+    .theme-toggle {
+      min-height: 38px;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      color: var(--text);
+      background: var(--field);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 650;
+      cursor: pointer;
+    }
+
+    h1 {
+      margin: 0;
+      text-align: center;
+      font-size: clamp(25px, 4vw, 34px);
+      letter-spacing: -.04em;
+    }
+
+    .subtitle {
+      margin: 9px 0 27px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 650;
+    }
+
+    .progress {
+      height: 7px;
+      margin-bottom: 27px;
+      overflow: hidden;
+      border-radius: 99px;
+      background: var(--line);
+    }
+
+    .progress span {
+      display: block;
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width .25s ease;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px 16px;
+    }
+
+    .field { min-width: 0; }
+    .full { grid-column: 1 / -1; }
+
+    label, legend {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .optional {
+      color: var(--muted);
+      font-weight: 450;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      min-height: 45px;
+      padding: 11px 13px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      outline: none;
+      color: var(--text);
+      background: var(--field);
+      font: inherit;
+      font-size: 13px;
+      transition: border-color .18s, box-shadow .18s, background .2s;
+    }
+
+    input::placeholder, textarea::placeholder { color: var(--muted); opacity: .8; }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px var(--focus);
+    }
+
+    input.invalid, select.invalid { border-color: var(--error); }
+
+    textarea {
+      min-height: 94px;
+      resize: vertical;
+    }
+
+    .password-wrap { position: relative; }
+    .password-wrap input { padding-right: 70px; }
+
+    .toggle {
+      position: absolute;
+      top: 50%;
+      right: 9px;
+      transform: translateY(-50%);
+      padding: 6px;
+      border: 0;
+      color: var(--accent);
+      background: transparent;
+      font: inherit;
+      font-size: 11px;
+      font-weight: 750;
+      cursor: pointer;
+    }
+
+    .error {
+      display: block;
+      min-height: 14px;
+      margin-top: 5px;
+      color: var(--error);
+      font-size: 11px;
+    }
+
+    .hint {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .strength-track {
+      height: 4px;
+      margin-top: 9px;
+      overflow: hidden;
+      border-radius: 99px;
+      background: var(--line);
+    }
+
+    .strength-track span {
+      display: block;
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--error);
+      transition: width .2s, background .2s;
+    }
+
+    .requirements {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .requirement {
+      padding: 4px 7px;
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .requirement.met {
+      border-color: color-mix(in srgb, var(--success) 35%, transparent);
+      color: var(--success);
+    }
+
+    fieldset {
+      min-width: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+
+    .choices {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+    }
+
+    .choice {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .choice input {
+      width: 16px;
+      min-height: 16px;
+      margin: 0;
+      accent-color: var(--accent);
+    }
+
+    .upload-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 13px;
+      border: 1px dashed var(--line);
+      border-radius: 13px;
+      background: color-mix(in srgb, var(--field) 85%, var(--page));
+    }
+
+    .photo-preview {
+      display: none;
+      width: 56px;
+      height: 56px;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .photo-preview.visible { display: block; }
+    .upload-box input { min-height: auto; padding: 5px; border: 0; background: transparent; }
+
+    .counter {
+      margin-top: 5px;
+      color: var(--muted);
+      text-align: right;
+      font-size: 11px;
+    }
+
+    .terms { margin: 22px 0 16px; }
+
+    .submit {
+      width: 100%;
+      min-height: 49px;
+      border: 0;
+      border-radius: 13px;
+      color: #fff;
+      background: linear-gradient(105deg, var(--accent), #766cff 55%, var(--accent-2));
+      font: inherit;
+      font-size: 14px;
+      font-weight: 750;
+      cursor: pointer;
+      box-shadow: 0 9px 20px rgb(99 91 255 / 20%);
+      transition: transform .18s, filter .18s;
+    }
+
+    .submit:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    .submit:active { transform: scale(.99); }
+
+    .message {
+      display: none;
+      margin: 14px 0 0;
+      padding: 11px 13px;
+      border-radius: 10px;
+      text-align: center;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .message.show { display: block; }
+    .message.success { color: var(--success); background: color-mix(in srgb, var(--success) 10%, var(--card)); }
+    .message.info { color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--card)); }
+
+    .login {
+      margin: 21px 0 0;
+      color: var(--muted);
+      text-align: center;
+      font-size: 12px;
+    }
+
+    a { color: var(--accent); font-weight: 700; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    @media (max-width: 560px) {
+      body { padding: 18px 12px; }
+      .card { border-radius: 19px; }
+      .grid { grid-template-columns: 1fr; gap: 14px; }
+      .full { grid-column: auto; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="card">
+    <div class="topbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">✦</span> Create account</div>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false">◐ Dark mode</button>
+    </div>
+
+    <h1>Get started</h1>
+    <p class="subtitle">Create your account with a few details.</p>
+
+    <div class="progress-meta">
+      <span>Form completion</span>
+      <span id="progressText">0%</span>
+    </div>
+    <div class="progress" role="progressbar" aria-label="Required fields completed"
+         aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <span id="progressBar"></span>
+    </div>
+
+    <form id="signupForm" novalidate>
+      <div class="grid">
+        <div class="field">
+          <label for="firstName">First name *</label>
+          <input id="firstName" name="firstName" autocomplete="given-name"
+                 placeholder="e.g. Alex" required>
+          <span class="error" aria-live="polite"></span>
+        </div>
+
+        <div class="field">
+          <label for="lastName">Last name *</label>
+          <input id="lastName" name="lastName" autocomplete="family-name"
+                 placeholder="e.g. Morgan" required>
+          <span class="error" aria-live="polite"></span>
+        </div>
+
+        <div class="field full">
+          <label for="email">Email address *</label>
+          <input id="email" name="email" type="email" autocomplete="email"
+                 placeholder="you@example.com" required>
+          <span class="error" aria-live="polite"></span>
+        </div>
+
+        <div class="field">
+          <label for="password">Password *</label>
+          <div class="password-wrap">
+            <input id="password" name="password" type="password"
+                   autocomplete="new-password" placeholder="Create a password" required>
+            <button class="toggle" type="button" aria-label="Show password">Show</button>
+          </div>
+          <div class="strength-track" aria-label="Password strength"><span id="strengthBar"></span></div>
+          <div class="requirements" aria-label="Password requirements">
+            <span class="requirement" id="reqLength">8+ characters</span>
+            <span class="requirement" id="reqNumber">A number</span>
+            <span class="requirement" id="reqCase">Upper &amp; lowercase</span>
+          </div>
+          <span class="error" aria-live="polite"></span>
+        </div>
+
+        <div class="field">
+          <label for="confirmPassword">Confirm password *</label>
+          <div class="password-wrap">
+            <input id="confirmPassword" name="confirmPassword" type="password"
+                   autocomplete="new-password" placeholder="Enter it again" required>
+            <button class="toggle" type="button" aria-label="Show password">Show</button>
+          </div>
+          <span class="error" aria-live="polite"></span>
+        </div>
+
+        <fieldset class="full">
+          <legend>Gender <span class="optional">(optional)</span></legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="gender" value="female"> Female</label>
+            <label class="choice"><input type="radio" name="gender" value="male"> Male</label>
+            <label class="choice"><input type="radio" name="gender" value="other"> Other</label>
+            <label class="choice"><input type="radio" name="gender" value="skip"> Prefer not to say</label>
+          </div>
+        </fieldset>
+
+        <fieldset class="full">
+          <legend>Interests <span class="optional">(optional)</span></legend>
+          <div class="choices">
+            <label class="choice"><input type="checkbox" name="interest" value="music"> Music</label>
+            <label class="choice"><input type="checkbox" name="interest" value="sports"> Sports</label>
+            <label class="choice"><input type="checkbox" name="interest" value="travel"> Travel</label>
+            <label class="choice"><input type="checkbox" name="interest" value="movies"> Movies</label>
+            <label class="choice"><input type="checkbox" name="interest" value="coding"> Coding</label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="occupation">Occupation <span class="optional">(optional)</span></label>
+          <select id="occupation" name="occupation">
+            <option value="">Choose an option</option>
+            <option>Student</option>
+            <option>Employed</option>
+            <option>Self-employed</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="age">Age <span class="optional">(optional)</span></label>
+          <input id="age" name="age" type="number" min="18" max="120"
+                 inputmode="numeric" placeholder="18 or older">
+          <span class="error" aria-live="polite"></span>
+        </div>
+
+        <div class="field full">
+          <label for="photo">Profile photo <span class="optional">(optional)</span></label>
+          <div class="upload-box">
+            <img id="preview" class="photo-preview" alt="Selected profile photo preview">
+            <input id="photo" name="photo" type="file" accept="image/*">
+          </div>
+          <p class="hint">Choose an image to preview it.</p>
+        </div>
+
+        <div class="field full">
+          <label for="bio">Short bio <span class="optional">(optional)</span></label>
+          <textarea id="bio" name="bio" maxlength="200"
+                    placeholder="A little about you..."></textarea>
+          <div class="counter"><span id="bioCount">0</span> / 200</div>
+        </div>
+      </div>
+
+      <div class="terms">
+        <label class="choice">
+          <input id="terms" type="checkbox" required>
+          I agree to the terms *
+        </label>
+        <span class="error" id="termsError" aria-live="polite"></span>
+      </div>
+
+      <button class="submit" type="submit">Create account</button>
+      <p class="message" id="message" role="status" aria-live="polite"></p>
+    </form>
+
+    <p class="login">Already have an account? <a href="login.html">Log in</a></p>
+  </main>
+
+  <script>
+    const form = document.querySelector("#signupForm");
+    const message = document.querySelector("#message");
+    const password = document.querySelector("#password");
+    const confirmPassword = document.querySelector("#confirmPassword");
+    const progressBar = document.querySelector("#progressBar");
+    const progress = document.querySelector(".progress");
+
+    function errorFor(input, text) {
+      input.classList.toggle("invalid", Boolean(text));
+      const error = input.closest(".field")?.querySelector(".error");
+      if (error) error.textContent = text;
+    }
+
+    function validateField(input) {
+      let error = "";
+      const value = input.value.trim();
+
+      if (input.required && !value) {
+        error = "This field is required.";
+      } else if (input.type === "email" && value &&
+                 !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(value)) {
+        error = "Enter a valid email address.";
+      } else if (input.id === "password" && value &&
+                 (value.length < 8 || !/\\d/.test(value) ||
+                  !/[a-z]/.test(value) || !/[A-Z]/.test(value))) {
+        error = "Meet all the password requirements.";
+      } else if (input.id === "confirmPassword" && value !== password.value) {
+        error = "Passwords do not match.";
+      } else if (input.id === "age" && value &&
+                 (Number(value) < 18 || Number(value) > 120)) {
+        error = "Enter an age from 18 to 120.";
+      }
+
+      errorFor(input, error);
+      return !error;
+    }
+
+    function updateProgress() {
+      const required = [...form.querySelectorAll("[required]")];
+      const completed = required.filter(input =>
+        input.type === "checkbox" ? input.checked : input.value.trim()
+      ).length;
+      const percent = Math.round(completed / required.length * 100);
+
+      progressBar.style.width = percent + "%";
+      progress.setAttribute("aria-valuenow", percent);
+      document.querySelector("#progressText").textContent = percent + "%";
+    }
+
+    function updateStrength() {
+      const value = password.value;
+      const checks = [
+        value.length >= 8,
+        /\\d/.test(value),
+        /[a-z]/.test(value) && /[A-Z]/.test(value)
+      ];
+      ["reqLength", "reqNumber", "reqCase"].forEach((id, i) => {
+        document.querySelector("#" + id).classList.toggle("met", checks[i]);
+      });
+
+      const score = checks.filter(Boolean).length;
+      const bar = document.querySelector("#strengthBar");
+      bar.style.width = (score / 3 * 100) + "%";
+      bar.style.background = score === 3 ? "var(--success)" :
+        score === 2 ? "#e3a230" : "var(--error)";
+    }
+
+    form.querySelectorAll("input, select, textarea").forEach(input => {
+      input.addEventListener("input", () => {
+        if (input.required || input.value) validateField(input);
+        if (input.id === "password") {
+          updateStrength();
+          if (confirmPassword.value) validateField(confirmPassword);
+        }
+        if (input.id === "confirmPassword" && input.value) validateField(input);
+        updateProgress();
+        message.className = "message";
+      });
+      input.addEventListener("change", updateProgress);
+    });
+
+    document.querySelectorAll(".toggle").forEach(button => {
+      button.addEventListener("click", () => {
+        const input = button.parentElement.querySelector("input");
+        const show = input.type === "password";
+        input.type = show ? "text" : "password";
+        button.textContent = show ? "Hide" : "Show";
+        button.setAttribute("aria-label", show ? "Hide password" : "Show password");
+      });
+    });
+
+    document.querySelector("#themeToggle").addEventListener("click", event => {
+      const dark = document.body.classList.toggle("dark");
+      event.currentTarget.setAttribute("aria-pressed", dark);
+      event.currentTarget.textContent = dark ? "☀ Light mode" : "◐ Dark mode";
+    });
+
+    document.querySelector("#bio").addEventListener("input", event => {
+      document.querySelector("#bioCount").textContent = event.target.value.length;
+    });
+
+    let photoUrl;
+    document.querySelector("#photo").addEventListener("change", event => {
+      const file = event.target.files[0];
+      const preview = document.querySelector("#preview");
+
+      if (photoUrl) URL.revokeObjectURL(photoUrl);
+      photoUrl = null;
+
+      if (!file) {
+        preview.classList.remove("visible");
+        preview.removeAttribute("src");
+        return;
+      }
+
+      if (!file.type.startsWith("image/")) {
+        event.target.value = "";
+        preview.classList.remove("visible");
+        alert("Please choose an image file.");
+        return;
+      }
+
+      photoUrl = URL.createObjectURL(file);
+      preview.src = photoUrl;
+      preview.classList.add("visible");
+    });
+
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      message.className = "message";
+
+      let valid = true;
+      form.querySelectorAll(
+        "#firstName, #lastName, #email, #password, #confirmPassword, #age"
+      ).forEach(input => {
+        if (!validateField(input)) valid = false;
+      });
+
+      const terms = document.querySelector("#terms");
+      document.querySelector("#termsError").textContent =
+        terms.checked ? "" : "You must agree before submitting.";
+      if (!terms.checked) valid = false;
+
+      if (!valid) {
+        message.textContent = "Please review the highlighted fields.";
+        message.className = "message show info";
+        return;
+      }
+
+      message.textContent = "Looks good — this demo does not send or save your details.";
+      message.className = "message show success";
+    });
+
+    updateProgress();
+    updateStrength();
+  </script>
+</body>
+</html>

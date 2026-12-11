@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A personal webpage for Manoj, a computer science student at VIT-AP.">
+  <title>Manoj PVS | Personal Webpage</title>
+
+  <style>
+    :root {
+      --ink: #202a3a;
+      --muted: #657187;
+      --accent: #5b6ef5;
+      --accent-dark: #4655d4;
+      --surface: #ffffff;
+      --background: #f3f5fb;
+      --border: #e7eaf2;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 40px 20px;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 8%, #e3e8ff 0, transparent 30%),
+        var(--background);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.65;
+    }
+
+    .page {
+      width: min(100%, 850px);
+      margin: 0 auto;
+    }
+
+    .profile-card {
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      background: var(--surface);
+      box-shadow: 0 20px 60px #25335b14;
+    }
+
+    .hero {
+      padding: 42px 42px 34px;
+      color: white;
+      background: linear-gradient(120deg, #5268ec, #8d65e9);
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: #e5e8ff;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(32px, 6vw, 48px);
+      line-height: 1.15;
+    }
+
+    .hero-description {
+      max-width: 580px;
+      margin: 14px 0 0;
+      color: #f1f2ff;
+      font-size: 16px;
+    }
+
+    .content {
+      padding: 34px 42px 40px;
+    }
+
+    /* Adds a separating line and space before every section after the first. */
+    section + section {
+      margin-top: 30px;
+      padding-top: 26px;
+      border-top: 1px solid var(--border);
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 20px;
+    }
+
+    p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .subject-list,
+    .hobby-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .subject-list li,
+    .hobby-list li {
+      padding: 8px 13px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: #3e4c68;
+      background: #f8f9fd;
+      font-size: 14px;
+    }
+
+    .photo {
+      display: block;
+      width: 100%;
+      max-height: 360px;
+      border-radius: 14px;
+      object-fit: cover;
+    }
+
+    .photo-caption {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .contact {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 44px;
+      padding: 10px 16px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: #33415c;
+      background: white;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 7px 18px #26345518;
+    }
+
+    .button-primary {
+      border-color: var(--accent);
+      color: white;
+      background: var(--accent);
+    }
+
+    .button-primary:hover {
+      background: var(--accent-dark);
+    }
+
+    .button:focus-visible {
+      outline: 3px solid #9daaff;
+      outline-offset: 3px;
+    }
+
+    .google-g {
+      color: #4285f4;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    footer {
+      padding: 17px 42px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      background: #fbfcff;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 20px 12px;
+      }
+
+      .hero {
+        padding: 32px 24px 27px;
+      }
+
+      .content {
+        padding: 27px 24px 30px;
+      }
+
+      footer {
+        padding: 16px 24px;
+      }
+
+      .contact {
+        flex-direction: column;
+      }
+
+      .button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+    <article class="profile-card">
+      <header class="hero">
+        <p class="eyebrow">Computer Science Student · VIT-AP</p>
+        <h1>Hello, I’m Manoj PVS</h1>
+        <p class="hero-description">
+          I enjoy learning about new technologies, conducting research,
+          and exploring ideas in computer science.
+        </p>
+      </header>
+
+      <div class="content">
+        <section aria-labelledby="about-title">
+          <h2 id="about-title">About Me</h2>
+          <p>
+            I’m a computer science student at VIT-AP with an interest in
+            technology and research. I’m open to new opportunities and
+            collaboration. Feel free to contact me.
+          </p>
+
+          <div class="contact">
+            <a class="button button-primary" href="tel:+919100669827">
+              Call me: 9100669827
+            </a>
+
+            <a
+              class="button"
+              href="https://www.google.com"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="google-g" aria-hidden="true">G</span>
+              Visit Google
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </section>
+
+        <section aria-labelledby="subjects-title">
+          <h2 id="subjects-title">Favorite Subjects</h2>
+          <ul class="subject-list">
+            <li>Computer Science</li>
+            <li>Science</li>
+            <li>English</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="hobbies-title">
+          <h2 id="hobbies-title">My Hobbies</h2>
+          <ul class="hobby-list">
+            <li>Research</li>
+            <li>Programming</li>
+            <li>Reading</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="photo-title">
+          <h2 id="photo-title">A Picture I Like</h2>
+          <img
+            class="photo"
+            src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1200"
+            alt="A peaceful mountain landscape reflected in a lake"
+            loading="lazy"
+          >
+          <p class="photo-caption">A peaceful mountain landscape.</p>
+        </section>
+      </div>
+
+      <footer>
+        Thanks for visiting my webpage.
+      </footer>
+    </article>
+  </main>
+</body>
+</html>
