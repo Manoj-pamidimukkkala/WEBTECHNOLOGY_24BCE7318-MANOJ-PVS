@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Profile - Manoj PVS</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        background-color: #ecf0f1;
+        font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        margin: 0;
+        padding: 20px;
+      }
+
+      .card {
+        background-color: #fff;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+        border-radius: 12px;
+        overflow: hidden;
+        width: 380px;
+      }
+
+      /* Big Top Image (MacBook Pro) */
+      .card-header {
+        height: 220px;
+        background-color: #f5f5f7;
+        border-bottom: 1px solid #eee;
+      }
+
+      .card-header img {
+        object-fit: contain;
+        height: 100%;
+        width: 100%;
+        padding: 10px;
+        display: block;
+      }
+
+      .card-content {
+        background-color: #fff;
+        padding: 25px 30px;
+      }
+
+      .card-title {
+        min-height: 24px;
+        margin: 0;
+        color: #2c3e50;
+      }
+
+      .card-excerpt {
+        color: #555;
+        margin: 12px 0 20px;
+        font-size: 14px;
+        line-height: 1.5;
+      }
+
+      .card-excerpt p {
+        margin: 6px 0;
+      }
+
+      .card-excerpt a {
+        color: #2980b9;
+        text-decoration: none;
+        word-break: break-all;
+      }
+
+      .card-excerpt a:hover {
+        text-decoration: underline;
+      }
+
+      .author {
+        display: flex;
+        align-items: center;
+      }
+
+      /* Circular Profile Image (Anime Character) */
+      .profile-img {
+        border-radius: 50%;
+        overflow: hidden;
+        height: 54px;
+        width: 54px;
+        flex-shrink: 0;
+        border: 2px solid #2980b9;
+      }
+
+      .profile-img img {
+        object-fit: cover;
+        object-position: 60% 15%;
+        height: 100%;
+        width: 100%;
+        display: block;
+      }
+
+      .author-info {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        margin-left: 12px;
+        flex: 1;
+      }
+
+      .author-info strong {
+        font-size: 16px;
+        color: #222;
+      }
+
+      .author-info small {
+        color: #777;
+        margin-top: 4px;
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      .animated-bg {
+        background-image: linear-gradient(
+          to right,
+          #f6f7f8 0%,
+          #edeef1 10%,
+          #f6f7f8 20%,
+          #f6f7f8 100%
+        );
+        background-size: 200% 100%;
+        animation: bgPos 1s linear infinite;
+      }
+
+      .animated-bg-text {
+        border-radius: 50px;
+        display: inline-block;
+        margin: 4px 0;
+        height: 12px;
+        width: 100%;
+      }
+
+      @keyframes bgPos {
+        0% {
+          background-position: 50% 0;
+        }
+        100% {
+          background-position: -150% 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <!-- Big Top Banner -->
+      <div class="card-header animated-bg" id="header">
+        <img src="image_2.jpg" alt="MacBook Pro" class="hidden" id="bannerImg" />
+      </div>
+
+      <div class="card-content">
+        <h3 class="card-title animated-bg animated-bg-text" id="title">&nbsp;</h3>
+        <div class="card-excerpt" id="excerpt">
+          <span class="animated-bg animated-bg-text">&nbsp;</span>
+          <span class="animated-bg animated-bg-text">&nbsp;</span>
+          <span class="animated-bg animated-bg-text">&nbsp;</span>
+        </div>
+
+        <div class="author">
+          <!-- Circular Profile Image -->
+          <div class="profile-img animated-bg" id="profile_img">
+            <img src="image_1.jpg" alt="Manoj PVS" class="hidden" id="avatarImg" />
+          </div>
+          <div class="author-info">
+            <strong class="animated-bg animated-bg-text" id="name">&nbsp;</strong>
+            <small class="animated-bg animated-bg-text" id="location">&nbsp;</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const title = document.getElementById('title');
+      const excerpt = document.getElementById('excerpt');
+      const nameEl = document.getElementById('name');
+      const locationEl = document.getElementById('location');
+      const bannerImg = document.getElementById('bannerImg');
+      const avatarImg = document.getElementById('avatarImg');
+
+      const animated_bgs = document.querySelectorAll('.animated-bg');
+      const animated_bg_texts = document.querySelectorAll('.animated-bg-text');
+
+      // Automatic fallback checker if the second image has a different extension/name
+      function tryFiles(imgElement, candidates) {
+        let i = 0;
+        imgElement.onerror = () => {
+          i++;
+          if (i < candidates.length) {
+            imgElement.src = candidates[i];
+          } else {
+            imgElement.onerror = null;
+          }
+        };
+      }
+
+      tryFiles(avatarImg, ['image_1.jpg', 'image_1.png', 'image_1.jpeg', 'profile.jpg', 'profile.png']);
+      tryFiles(bannerImg, ['image_2.jpg', 'image_2.png', 'image_2.jpeg', 'banner.jpg', 'banner.png']);
+
+      setTimeout(() => {
+        bannerImg.classList.remove('hidden');
+        avatarImg.classList.remove('hidden');
+
+        title.innerHTML = 'Student at VIT AP';
+        excerpt.innerHTML = `
+          <p><strong>Email:</strong> <a href="mailto:manoj.pamidimukkala@gmail.com">manoj.pamidimukkala@gmail.com</a></p>
+          <p><strong>Interests:</strong> Programming, Reading, Music, Travel</p>
+        `;
+        nameEl.innerHTML = 'Manoj PVS';
+        locationEl.innerHTML = 'Hyderabad, Telangana, India';
+
+        animated_bgs.forEach((bg) => bg.classList.remove('animated-bg'));
+        animated_bg_texts.forEach((bg) => bg.classList.remove('animated-bg-text'));
+      }, 1200);
+    </script>
+  </body>
+</html>
